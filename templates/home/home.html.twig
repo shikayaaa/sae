@@ -1,0 +1,102 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}SAE CASA CO. | Real Estate Services{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('styles/home.css') }}">
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Your Dream <br><span>Home Awaits</span></h1>
+    <p>SAE CASA CO. is a forward-thinking real estate company dedicated to helping individuals and families find their perfect properties with trustworthy service and modern solutions.</p>
+    <div class="hero-buttons">
+     <a href="{{ path('property') }}" class="btn-primary">Explore Properties</a>
+    <a href="{{ path('contact') }}" class="btn-outline">Get Started</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="{{ asset('images/luxury-house.jpg') }}" alt="Modern House">
+    <div class="badge">500+<br><span>Happy Clients</span></div>
+  </div>
+</section>
+
+<section class="services">
+  <h2>Our Services</h2>
+  <p>We provide comprehensive real estate services tailored to your unique needs and goals.</p>
+  <div class="service-cards">
+    <div class="card">
+      <div class="icon">🏠</div>
+      <h3>Residential Sales</h3>
+      <p>Find your perfect home with our comprehensive residential property services.</p>
+    </div>
+    <div class="card">
+      <div class="icon">📈</div>
+      <h3>Investment Properties</h3>
+      <p>Discover lucrative investment opportunities with expert market analysis.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🛡️</div>
+      <h3>Trusted Service</h3>
+      <p>Experience reliable, professional service with complete transparency.</p>
+    </div>
+  </div>
+</section>
+
+<section class="why-choose">
+  <h2>Why Choose SAE CASA CO.?</h2>
+  <p>We combine modern technology with traditional values to deliver exceptional real estate experiences.</p>
+  <div class="choose-cards">
+    <div class="choose-card">
+      <div class="icon">🎖️</div>
+      <h3>Expert Guidance</h3>
+      <p>Professional real estate expertise at every step.</p>
+    </div>
+    <div class="choose-card">
+      <div class="icon">🤝</div>
+      <h3>Client-Focused</h3>
+      <p>Your needs and goals are our top priority.</p>
+    </div>
+    <div class="choose-card">
+      <div class="icon">📍</div>
+      <h3>Local Knowledge</h3>
+      <p>Deep understanding of local markets and communities.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <h2>Ready to Find Your Perfect Property?</h2>
+  <p>Let our expert team guide you through every step of your real estate journey.</p>
+  <div class="cta-buttons">
+    <a href="{{ path('contact') }}" class="btn-primary">Contact Us Today</a>
+    <a href="{{ path('property') }}" class="btn-outline">View Properties</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h3>SAE CASA CO.</h3>
+      <p>Real Estate Services</p>
+      <p>A forward-thinking real estate company dedicated to helping individuals and families find their dream homes and investment properties.</p>
+    </div>
+    <div class="footer-section">
+      <h3>Quick Links</h3>
+      <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Properties</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h3>Get in Touch</h3>
+      <p>Ready to find your dream property?</p>
+       <a href="{{ path('contact') }}" class="btn-primary">Contact Us Today</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 SAE CASA CO. All rights reserved.</p>
+  </div>
+</footer>
+{% endblock %}

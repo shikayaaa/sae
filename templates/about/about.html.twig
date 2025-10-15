@@ -1,0 +1,146 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About Us - SAE CASA CO.{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('styles/about.css') }}">
+
+<main class="about-page">
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1 class="hero-title">
+                        About<br>
+                        <span class="hero-title-highlight">SAE CASA CO.</span>
+                    </h1>
+                    <p class="hero-description">
+                        A forward-thinking real estate company dedicated to helping individuals and families find their dream homes and investment properties.
+                    </p>
+                </div>
+                <div class="hero-image">
+                    <img src="{{ asset('images/about-team.jpg') }}" alt="About SAE CASA CO.">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="mission-section">
+        <div class="container">
+            <h2 class="section-title">Our Mission</h2>
+            <p class="mission-text">
+                At SAE CASA CO., we believe that finding the perfect property should be an exciting and rewarding experience. Our mission is to provide trustworthy service, modern solutions, and lasting value in every real estate transaction.
+            </p>
+            <blockquote class="mission-quote">
+                "We aim to provide trustworthy service, modern solutions, and lasting value in every real estate experience."
+            </blockquote>
+        </div>
+    </section>
+
+    
+
+    <!-- Core Values Section -->
+    <section class="core-values-section">
+        <div class="container">
+            <h2 class="section-title">Our Core Values</h2>
+            <p class="section-subtitle">These fundamental principles guide every interaction and decision we make.</p>
+            
+            <div class="values-grid">
+                {% for value in coreValues %}
+                <div class="value-card">
+                    <div class="value-icon">
+                        {% if loop.index == 1 %}
+                            <img src="{{ asset('images/heart-icon.png') }}" alt="Trustworthy Service Icon">
+                        {% elseif loop.index == 2 %}
+                            <img src="{{ asset('images/lightbulb-icon.png') }}" alt="Modern Solutions Icon">
+                        {% elseif loop.index == 3 %}
+                            <img src="{{ asset('images/target-icon.png') }}" alt="Lasting Value Icon">
+                        {% endif %}
+                    </div>
+                    <h3 class="value-title">{{ value.title }}</h3>
+                    <p class="value-description">{{ value.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Track Record Section -->
+    <section class="track-record-section">
+        <div class="container">
+            <h2 class="section-title">Our Track Record</h2>
+            <p class="section-subtitle">Numbers that speak to our commitment and success in serving our clients.</p>
+            
+            <div class="stats-grid">
+                {% for stat in trackRecord %}
+                <div class="stat-card">
+                    <h3 class="stat-number">{{ stat.number }}</h3>
+                    <p class="stat-label">{{ stat.label }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section class="why-choose-section">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us?</h2>
+            <p class="section-subtitle">Our experienced team combines industry expertise with personalized service to deliver exceptional results.</p>
+            
+            <div class="choose-grid">
+                {% for reason in whyChooseUs %}
+                <div class="choose-card">
+                    <div class="choose-icon">
+                        <i class="fa-solid {{ reason.icon }}"></i>
+                    </div>
+                    <h3 class="choose-title">{{ reason.title }}</h3>
+                    <p class="choose-description">{{ reason.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">
+                   <div class="logo-icon">
+    <i class="fa-solid fa-building"></i>
+</div>
+                    <div class="logo-text">
+                        <h3>SAE CASA CO.</h3>
+                        <p>Real Estate Services</p>
+                    </div>
+                </div>
+                <p class="footer-description">A forward-thinking real estate company dedicated to helping individuals and families find their dream homes and investment properties.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ path('home') }}">Home</a></li>
+                    <li><a href="{{ path('property') }}">Properties</a></li>
+                    <li><a href="{{ path('about') }}">About</a></li>
+                    <li><a href="{{ path('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <p class="footer-cta">Ready to find your dream property?</p>
+                <a href="{{ path('contact') }}" class="btn-contact">Contact Us Today</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 SAE CASA CO. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+{% endblock %}

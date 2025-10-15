@@ -1,0 +1,167 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Property{% endblock %}
+
+{% block body %}
+<div style="max-width: 800px; margin: 0 auto; padding: 40px 20px;">
+    <!-- Header -->
+    <div style="margin-bottom: 30px;">
+        <h1 style="color: #1a1a4d; font-size: 28px; font-weight: 700; margin: 0;">Edit Property</h1>
+    </div>
+
+    <!-- Edit Form -->
+    <div style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 30px;">
+        <form method="POST" enctype="multipart/form-data">
+            <!-- Title and Price Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Title</label>
+                    <input type="text" 
+                           name="title" 
+                           value="{{ product.title }}"
+                           required
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Price (USD)</label>
+                    <input type="number" 
+                           name="price" 
+                           value="{{ product.price }}"
+                           required
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Description</label>
+                <textarea name="description" 
+                          rows="4"
+                          style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; resize: vertical;">{{ product.description }}</textarea>
+            </div>
+
+            <!-- Property Type, Bedrooms, Bathrooms Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Property Type</label>
+                    <select name="property_type" 
+                            style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px; background: white;">
+                        <option value="Apartment" {{ product.propertyType == 'Apartment' ? 'selected' : '' }}>Apartment</option>
+                        <option value="House" {{ product.propertyType == 'House' ? 'selected' : '' }}>House</option>
+                        <option value="Condo" {{ product.propertyType == 'Condo' ? 'selected' : '' }}>Condo</option>
+                        <option value="Townhouse" {{ product.propertyType == 'Townhouse' ? 'selected' : '' }}>Townhouse</option>
+                        <option value="Villa" {{ product.propertyType == 'Villa' ? 'selected' : '' }}>Villa</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Bedrooms</label>
+                    <input type="number" 
+                           name="bedrooms" 
+                           value="{{ product.bedrooms }}"
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Bathrooms</label>
+                    <input type="number" 
+                           name="bathrooms" 
+                           value="{{ product.bathrooms }}"
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+            </div>
+
+            <!-- Square Feet -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Square Feet</label>
+                <input type="number" 
+                       name="square_feet" 
+                       value="{{ product.squareFeet }}"
+                       style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+            </div>
+
+            <!-- Address -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Address</label>
+                <input type="text" 
+                       name="address" 
+                       value="{{ product.address }}"
+                       style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+            </div>
+
+            <!-- City, State, ZIP Code Row -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">City</label>
+                    <input type="text" 
+                           name="city" 
+                           value="{{ product.city }}"
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">State</label>
+                    <input type="text" 
+                           name="state" 
+                           value="{{ product.state }}"
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+                <div>
+                    <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">ZIP Code</label>
+                    <input type="text" 
+                           name="zip_code" 
+                           value="{{ product.zipCode }}"
+                           style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                </div>
+            </div>
+
+            <!-- Property Image -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Property Image</label>
+                <input type="file" 
+                       name="image_file" 
+                       accept="image/*"
+                       style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+                
+                {% if product.imageUrl %}
+                <div style="margin-top: 15px;">
+                    <img src="{{ product.imageUrl }}" 
+                         alt="{{ product.title }}"
+                         style="max-width: 100%; height: auto; border-radius: 8px; border: 1px solid #e5e7eb;">
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Amenities -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; color: #374151; font-weight: 600; font-size: 14px; margin-bottom: 8px;">Amenities (comma-separated)</label>
+                <input type="text" 
+                       name="amenities" 
+                       value="{{ product.amenities }}"
+                       placeholder="City Views, Smart Home, Rooftop Terrace, Fitness Center, Concierge"
+                       style="width: 100%; padding: 10px 14px; border: 1px solid #d1d5db; border-radius: 6px; font-size: 15px;">
+            </div>
+
+            <!-- Featured Property Checkbox -->
+            <div style="margin-bottom: 30px;">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <input type="checkbox" 
+                           name="featured_property" 
+                           {{ product.featuredProperty ? 'checked' : '' }}
+                           style="width: 18px; height: 18px; cursor: pointer;">
+                    <span style="color: #374151; font-weight: 600; font-size: 14px;">Featured Property</span>
+                </label>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+                <a href="{{ path('dashboard') }}" 
+                   style="padding: 12px 24px; background: white; color: #6b7280; border: 1px solid #d1d5db; text-decoration: none; border-radius: 8px; font-weight: 600; font-size: 15px;">
+                    Cancel
+                </a>
+                <button type="submit" 
+                        style="padding: 12px 24px; background: #1a1a4d; color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer;">
+                    Save Property
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

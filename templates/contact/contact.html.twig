@@ -1,0 +1,176 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Contact Us - SAE CASA CO.{% endblock %}
+
+{% block body %}
+<link rel="stylesheet" href="{{ asset('styles/contact.css') }}">
+
+<main class="contact-page">
+    <!-- Hero Section -->
+    <section class="contact-hero">
+        <div class="container">
+            <h1 class="hero-title">Get In Touch</h1>
+            <p class="hero-description">
+                Ready to find your dream property? Our expert team is here to guide you through<br>
+                every step of your real estate journey.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Content -->
+    <section class="contact-content">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Information -->
+                <div class="contact-info-section">
+                    <h2 class="section-title">Contact Information</h2>
+                    
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <img src="{{ asset('images/phone-icon.png') }}" alt="Phone Icon">
+                            </div>
+                            <div class="contact-details">
+                                <h3 class="contact-title">{{ contactInfo[0].title }}</h3>
+                                <p class="contact-main">{{ contactInfo[0].main }}</p>
+                                <p class="contact-sub">{{ contactInfo[0].sub }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <img src="{{ asset('images/email-icon.png') }}" alt="Email Icon">
+                            </div>
+                            <div class="contact-details">
+                                <h3 class="contact-title">{{ contactInfo[1].title }}</h3>
+                                <p class="contact-main">{{ contactInfo[1].main }}</p>
+                                <p class="contact-sub">{{ contactInfo[1].sub }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <img src="{{ asset('images/location-icon.png') }}" alt="Location Icon">
+                            </div>
+                            <div class="contact-details">
+                                <h3 class="contact-title">{{ contactInfo[2].title }}</h3>
+                                <p class="contact-main">{{ contactInfo[2].main }}</p>
+                                <p class="contact-sub">{{ contactInfo[2].sub }}</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-info-item">
+                            <div class="contact-icon">
+                                <img src="{{ asset('images/time-icon.png') }}" alt="Time Icon">
+                            </div>
+                            <div class="contact-details">
+                                <h3 class="contact-title">{{ contactInfo[3].title }}</h3>
+                                <p class="contact-main">{{ contactInfo[3].main }}</p>
+                                <p class="contact-sub">{{ contactInfo[3].sub }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Section -->
+                    <div class="map-section">
+                        <h2 class="section-title">Visit Our Office</h2>
+                        <div class="map-placeholder">
+                            <i class="fa-solid fa-location-dot map-icon"></i>
+                            <p class="map-text">Interactive map coming soon</p>
+                            <p class="map-address">123 Main Street, Suite 100</p>
+                            <p class="map-location">Downtown Business District</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form-section">
+                    <h2 class="section-title">Send us a Message</h2>
+                    
+                    <form class="contact-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Full Name <span class="required">*</span></label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Your full name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address <span class="required">*</span></label>
+                                <input type="email" id="email" name="email" placeholder="your.email@example.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" placeholder="(555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label for="interest">I'm interested in</label>
+                                <select id="interest" name="interest">
+                                    <option value="">Select your interest</option>
+                                    {% for interest in interests %}
+                                    <option value="{{ interest }}">{{ interest }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message <span class="required">*</span></label>
+                            <textarea id="message" name="message" rows="6" placeholder="Tell us about your real estate needs..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn-submit">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Send Message
+                        </button>
+
+                        <p class="privacy-notice">
+                            <strong>Privacy Notice:</strong> Your information is secure and will only be used to respond to your inquiry. We respect your privacy and never share your details with third parties.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-building"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h3>SAE CASA CO.</h3>
+                        <p>Real Estate Services</p>
+                    </div>
+                </div>
+                <p class="footer-description">A forward-thinking real estate company dedicated to helping individuals and families find their dream homes and investment properties.</p>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ path('home') }}">Home</a></li>
+                    <li><a href="{{ path('property') }}">Properties</a></li>
+                    <li><a href="{{ path('about') }}">About</a></li>
+                    <li><a href="{{ path('contact') }}">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-col">
+                <h4>Get in Touch</h4>
+                <p class="footer-cta">Ready to find your dream property?</p>
+                <a href="{{ path('contact') }}" class="btn-contact">Contact Us Today</a>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 SAE CASA CO. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+{% endblock %}

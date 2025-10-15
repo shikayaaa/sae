@@ -1,0 +1,161 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create New Property{% endblock %}
+
+{% block body %}
+<div style="max-width: 1000px; margin: 0 auto; padding: 40px 20px;">
+    <!-- Back Button -->
+    <a href="{{ path('product_index') }}" style="display: inline-flex; align-items: center; gap: 8px; color: #1a1a4d; text-decoration: none; margin-bottom: 24px; font-weight: 500;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Back to Dashboard
+    </a>
+
+    <h1 style="color: #1a1a4d; font-size: 32px; font-weight: 700; margin: 24px 0 32px 0;">Create New Property</h1>
+
+    <form method="post" enctype="multipart/form-data" style="background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 40px;">
+        
+        <!-- Title and Price Row -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px;">
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Title</label>
+                <input type="text" name="title" required style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Price (USD)</label>
+                <input type="number" name="price" required step="0.01" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Description</label>
+            <textarea name="description" rows="4" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box; resize: vertical; font-family: inherit;"></textarea>
+        </div>
+
+        <!-- Property Type, Bedrooms, Bathrooms -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Property Type</label>
+                <select name="property_type" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+                    <option value="House">House</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Condo">Condo</option>
+                    <option value="Townhouse">Townhouse</option>
+                    <option value="Land">Land</option>
+                    <option value="Commercial">Commercial</option>
+                </select>
+            </div>
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Bedrooms</label>
+                <input type="number" name="bedrooms" min="0" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Bathrooms</label>
+                <input type="number" name="bathrooms" min="0" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <!-- Square Feet -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Square Feet</label>
+            <input type="number" name="square_feet" min="0" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+        </div>
+
+        <!-- Year Built -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Year Built</label>
+            <input type="text" name="year_built" placeholder="2020" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+        </div>
+
+        <!-- Address -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Address</label>
+            <input type="text" name="address" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+        </div>
+
+        <!-- City, State, ZIP -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 24px;">
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">City</label>
+                <input type="text" name="city" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">State</label>
+                <input type="text" name="state" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+            <div>
+                <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">ZIP Code</label>
+                <input type="text" name="zip_code" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+            </div>
+        </div>
+
+        <!-- Property Image with Preview -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Property Image</label>
+            <div style="display: flex; gap: 16px; align-items: flex-start;">
+                <div style="flex: 1;">
+                    <input type="file" id="image_upload" name="image_file" accept="image/*" style="display: none;">
+                    <button type="button" onclick="document.getElementById('image_upload').click();" style="width: 100%; padding: 12px 16px; border: 2px dashed #d1d5db; border-radius: 8px; background: #f9fafb; cursor: pointer; font-size: 15px; color: #6b7280; transition: all 0.3s ease;">
+                        Choose File
+                    </button>
+                    <p id="file_name" style="color: #6b7280; font-size: 13px; margin-top: 6px;">No file chosen</p>
+                </div>
+                <div id="preview_container" style="width: 120px; height: 120px; border-radius: 8px; border: 1px solid #e5e7eb; display: none; overflow: hidden; background: #f9fafb;">
+                    <img id="preview_image" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Amenities -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Amenities (comma-separated)</label>
+            <input type="text" name="amenities" placeholder="Pool, Gym, Garage..." style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+        </div>
+
+        <!-- Status -->
+        <div style="margin-bottom: 24px;">
+            <label style="display: block; color: #1a1a4d; font-weight: 600; margin-bottom: 8px; font-size: 14px;">Status</label>
+            <select name="status" style="width: 100%; padding: 12px 16px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 15px; box-sizing: border-box;">
+                <option value="available">Available</option>
+                <option value="sold">Sold</option>
+                <option value="rent">Rent</option>
+            </select>
+        </div>
+
+        <!-- Featured Property Checkbox -->
+        <div style="margin-bottom: 32px;">
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+                <input type="checkbox" name="featured_property" style="width: 18px; height: 18px; cursor: pointer;">
+                <span style="color: #1a1a4d; font-weight: 600; font-size: 14px;">Featured Property</span>
+            </label>
+        </div>
+
+        <!-- Buttons -->
+        <div style="display: flex; justify-content: flex-end; gap: 12px; padding-top: 24px; border-top: 1px solid #e5e7eb;">
+            <a href="{{ path('product_index') }}" style="padding: 12px 28px; background: white; border: 1px solid #d1d5db; border-radius: 8px; text-decoration: none; color: #374151; font-weight: 500; font-size: 15px; display: inline-block;">Cancel</a>
+            <button type="submit" style="padding: 12px 28px; background: #1a1a4d; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 15px;">Save Property</button>
+        </div>
+    </form>
+</div>
+
+<script>
+document.getElementById('image_upload').addEventListener('change', function(e) {
+    const file = e.target.files[0];
+    if (file) {
+        document.getElementById('file_name').textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            document.getElementById('preview_image').src = event.target.result;
+            document.getElementById('preview_container').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    } else {
+        document.getElementById('file_name').textContent = 'No file chosen';
+        document.getElementById('preview_container').style.display = 'none';
+    }
+});
+</script>
+
+{% endblock %}

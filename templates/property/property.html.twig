@@ -1,0 +1,327 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Properties - SAE CASA CO.{% endblock %}
+
+{% block body %}
+<style>
+    .properties-page {
+        padding: 60px 0;
+        background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+        min-height: 100vh;
+    }
+
+    .properties-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .page-title {
+        font-size: 42px;
+        font-weight: 700;
+        color: #1a1a4d;
+        margin: 0 0 12px 0;
+    }
+
+    .page-subtitle {
+        font-size: 18px;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .properties-count {
+        display: inline-block;
+        background: #14b8a6;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 20px;
+        font-size: 14px;
+        font-weight: 600;
+        margin-top: 20px;
+    }
+
+    .properties-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 30px;
+        margin-bottom: 60px;
+    }
+
+    .property-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+        position: relative;
+    }
+
+    .property-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    }
+
+    .property-image-wrapper {
+        position: relative;
+        width: 100%;
+        height: 250px;
+        overflow: hidden;
+    }
+
+    .property-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .property-card:hover .property-image {
+        transform: scale(1.1);
+    }
+
+    .featured-badge {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: #f59e0b;
+        color: white;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        z-index: 2;
+    }
+
+    .property-price {
+        position: absolute;
+        bottom: 16px;
+        right: 16px;
+        background: rgba(26, 26, 77, 0.95);
+        color: white;
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 22px;
+        font-weight: 700;
+        z-index: 2;
+    }
+
+    .property-content {
+        padding: 24px;
+    }
+
+    .property-type {
+        display: inline-block;
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 4px 12px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .property-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a1a4d;
+        margin: 0 0 8px 0;
+        line-height: 1.3;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .property-location {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 16px;
+    }
+
+    .property-location i {
+        color: #14b8a6;
+    }
+
+    .property-features {
+        display: flex;
+        gap: 16px;
+        padding: 16px 0;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+        margin-bottom: 16px;
+    }
+
+    .feature {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #475569;
+        font-size: 14px;
+    }
+
+    .feature i {
+        color: #14b8a6;
+        font-size: 16px;
+    }
+
+    .property-description {
+        color: #64748b;
+        font-size: 14px;
+        line-height: 1.6;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        margin-bottom: 16px;
+    }
+
+    .view-details-btn {
+        display: block;
+        width: 95%;
+        padding: 8px;
+        background: #1a1a4d;
+        color: white;
+        text-align: center;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+
+    .view-details-btn:hover {
+        background: #14b8a6;
+        transform: translateY(-2px);
+    }
+
+    .no-properties {
+        text-align: center;
+        padding: 80px 20px;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .no-properties i {
+        font-size: 64px;
+        color: #cbd5e1;
+        margin-bottom: 20px;
+    }
+
+    .no-properties h2 {
+        font-size: 24px;
+        color: #1a1a4d;
+        margin: 0 0 12px 0;
+    }
+
+    .no-properties p {
+        color: #64748b;
+        font-size: 16px;
+        margin: 0;
+    }
+
+    @media (max-width: 768px) {
+        .properties-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .page-title {
+            font-size: 32px;
+        }
+    }
+</style>
+
+<main class="properties-page">
+    <div class="properties-container">
+        <div class="page-header">
+            <h1 class="page-title">Browse Our Properties</h1>
+            <p class="page-subtitle">Find your dream home from our exclusive listings</p>
+            {% if properties|length > 0 %}
+                <div class="properties-count">{{ properties|length }} Properties Available</div>
+            {% endif %}
+        </div>
+
+        {% if properties|length > 0 %}
+            <div class="properties-grid">
+                {% for property in properties %}
+                    <div class="property-card">
+                        <div class="property-image-wrapper">
+                            {% if property.featuredProperty %}
+                                <span class="featured-badge">Featured</span>
+                            {% endif %}
+                            <img src="{{ property.imageUrl ? asset(property.imageUrl) : asset('assets/default.jpg') }}" 
+                                 alt="{{ property.title }}" 
+                                 class="property-image">
+                            <div class="property-price">${{ property.price|number_format(0, '.', ',') }}</div>
+                        </div>
+
+                        <div class="property-content">
+                            {% if property.propertyType %}
+                                <span class="property-type">{{ property.propertyType }}</span>
+                            {% endif %}
+
+                            <h3 class="property-title">{{ property.title }}</h3>
+
+                            {% if property.address or property.city %}
+                                <div class="property-location">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                    <span>
+                                        {{ property.address ? property.address : '' }}
+                                        {% if property.city %}{{ property.address ? ', ' : '' }}{{ property.city }}{% endif %}
+                                        {% if property.state %}, {{ property.state }}{% endif %}
+                                    </span>
+                                </div>
+                            {% endif %}
+
+                            <div class="property-features">
+                                {% if property.bedrooms %}
+                                    <div class="feature">
+                                        <i class="fa-solid fa-bed"></i>
+                                        <span>{{ property.bedrooms }} Beds</span>
+                                    </div>
+                                {% endif %}
+                                {% if property.bathrooms %}
+                                    <div class="feature">
+                                        <i class="fa-solid fa-bath"></i>
+                                        <span>{{ property.bathrooms }} Baths</span>
+                                    </div>
+                                {% endif %}
+                                {% if property.squareFeet %}
+                                    <div class="feature">
+                                        <i class="fa-solid fa-ruler-combined"></i>
+                                        <span>{{ property.squareFeet|number_format }} sq ft</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+
+                            {% if property.description %}
+                                <p class="property-description">{{ property.description }}</p>
+                            {% endif %}
+
+                            <a href="{{ path('property_detail', {'id': property.id}) }}" class="view-details-btn">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="no-properties">
+                <i class="fa-solid fa-house-circle-xmark"></i>
+                <h2>No Properties Available</h2>
+                <p>Check back soon for new listings!</p>
+            </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}
